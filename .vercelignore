@@ -1,0 +1,10 @@
+.venv
+.env*
+**/.local-key
+**/*.sqlite3*
+**/.pgsocket
+**/node_modules
+**/__pycache__
+frontend/dist
+local-ai
+.vscode

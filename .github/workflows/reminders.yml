@@ -1,0 +1,23 @@
+name: Interview reminders
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '13,43 * * * *'
+permissions: {}
+concurrency:
+  group: hireflow-scheduler
+  cancel-in-progress: false
+jobs:
+  dispatch:
+    if: vars.HIREFLOW_SCHEDULER == 'enabled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - name: Process reminders and pending deliveries
+        env:
+          ORIGIN: ${{ vars.HIREFLOW_ORIGIN }}
+          SECRET: ${{ secrets.HIREFLOW_CRON_SECRET }}
+        run: |
+          test -n "$SECRET"
+          curl --proto '=https' --max-time 50 --fail --silent --show-error --request POST \
+            --header "Authorization: Bearer $SECRET" "$ORIGIN/api/dispatch/"
