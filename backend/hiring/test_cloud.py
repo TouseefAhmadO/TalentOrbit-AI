@@ -75,7 +75,7 @@ class IntegrationTests(APITestCase):
 
     @override_settings(CLOUD=True,REGISTRATION_EMAILS={'user@example.test'},REGISTRATION_CODE='x'*32)
     def test_cloud_access(self):
-        self.client.credentials(HTTP_X_HIREFLOW='1')
+        self.client.credentials(HTTP_X_TALENTORBIT='1')
         data=dict(name='A',email='user@example.test',password='Code-test-3266!')
         self.assertEqual(self.client.post('/api/auth/register/',data,format='json').status_code,403)
         self.assertEqual(self.client.post('/api/auth/register/',dict(data,registration_code='x'*32),format='json').status_code,200)

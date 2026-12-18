@@ -42,11 +42,11 @@ def fold(line):
 
 
 def calendar(events,method=None):
-    lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//HireFlow//Interviews//EN']
+    lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TalentOrbit AI//Interviews//EN']
     if method:
         lines.append('METHOD:'+method)
     else:
-        lines.append('X-WR-CALNAME:HireFlow interviews')
+        lines.append('X-WR-CALNAME:TalentOrbit AI interviews')
     for item in events:
         cancelled = item.status=='Cancelled'
         title = item.title if method else item.title+' – '+item.candidate.name

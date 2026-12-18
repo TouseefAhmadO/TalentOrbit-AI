@@ -1,4 +1,6 @@
-# HireFlow AI · Phase 6
+# TalentOrbit AI
+
+[Open TalentOrbit AI](https://talentorbitai.vercel.app/)
 
 See [Vercel deployment and provider setup](DEPLOY.md) for the cloud version.
 
@@ -8,7 +10,7 @@ Local recruitment demo with Django REST Framework, PostgreSQL, Simple JWT and Re
 
 Use Python 3.10–3.13, Node 22.12+ or 24+, and an empty PostgreSQL database. Set PGUSER, PGHOST, PGPORT and PGDATABASE for your local installation. Supply credentials through the local PostgreSQL password file or environment, never source control. The database user must have schema creation rights. Tests use a separate test database and require CREATEDB.
 
-From the extracted HireFlow folder on Linux or macOS:
+From the extracted TalentOrbit-AI folder on Linux or macOS:
 
 ```sh
 python3 -m venv .venv
@@ -24,7 +26,7 @@ Open http://127.0.0.1:8210/. For hot reload run npm run dev in frontend in anoth
 
 ## Upgrade a Phase 2 installation
 
-Skip this step on a fresh install or after a successful migration. Stop all writers, back up backend/db.sqlite3 and backend/.local-key privately, and leave both in place. Configure an empty PostgreSQL target, migrate its schema, then run .venv/bin/python backend/transfer.py before starting the server. The script migrates a temporary copy of SQLite, loads accounts, roles, jobs, applications and token records, and compares serialized output. It refuses a populated target. Legacy records use the HireFlow organization. Changes after cutover are in PostgreSQL only.
+Skip this step on a fresh install or after a successful migration. Stop all writers, back up backend/db.sqlite3 and backend/.local-key privately, and leave both in place. Configure an empty PostgreSQL target, migrate its schema, then run .venv/bin/python backend/transfer.py before starting the server. The script migrates a temporary copy of SQLite, loads accounts, roles, jobs, applications and token records, and compares serialized output. It refuses a populated target. Legacy records use the TalentOrbit AI organization. Changes after cutover are in PostgreSQL only.
 
 ## Workspaces
 
@@ -37,7 +39,7 @@ Skip this step on a fresh install or after a successful migration. Stop all writ
 
 ## API
 
-POST /api/auth/register/ (name, email, password), /api/auth/login/ (email, password), /api/auth/refresh/ and /api/auth/logout/ require X-HireFlow: 1. Access JWTs last five minutes. Rotating HttpOnly refresh cookies last one day. Logout blacklists the refresh token. Use Bearer authentication for other routes.
+POST /api/auth/register/ (name, email, password), /api/auth/login/ (email, password), /api/auth/refresh/ and /api/auth/logout/ require X-TalentOrbit: 1. Access JWTs last five minutes. Rotating HttpOnly refresh cookies last one day. Logout blacklists the refresh token. Use Bearer authentication for other routes.
 
 GET or POST /api/organizations/ lists memberships or creates a new organization. POST /api/accept/ with token redeems an invitation. Include X-Organization with the selected numeric ID on scoped calls:
 - PATCH /api/organizations/ with name
@@ -94,7 +96,7 @@ Never commit credentials. Restart both processes and confirm the delivery label 
 
 ### One-way calendar sync
 
-Go to Interviews → Calendar sync → Create private link. Copy it once and choose Subscribe by URL in a calendar client. Do not import the URL as a static file. The calendar app controls polling frequency. Changes made in the external calendar do not update HireFlow. The feed uses stable event IDs, revisions and cancellation status. Some clients retain cancelled events or cache historical data. Replace or revoke the link in HireFlow to stop future access. A membership removal revokes its link automatically.
+Go to Interviews → Calendar sync → Create private link. Copy it once and choose Subscribe by URL in a calendar client. Do not import the URL as a static file. The calendar app controls polling frequency. Changes made in the external calendar do not update TalentOrbit AI. The feed uses stable event IDs, revisions and cancellation status. Some clients retain cancelled events or cache historical data. Replace or revoke the link in TalentOrbit AI to stop future access. A membership removal revokes its link automatically.
 
 A link grants read access to visible interview times, names, titles and locations without login. Treat it as a secret. Only the digest is stored. Keep the local development server private. A desktop calendar on this machine can reach localhost if it permits local HTTP feeds. Cloud calendars require a separately hosted HTTPS deployment with the subscription endpoint reachable, protected secrets, appropriate access logging redaction and production Django settings. Do not expose the development server to the public internet.
 

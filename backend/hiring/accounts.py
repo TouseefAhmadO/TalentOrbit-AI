@@ -47,7 +47,7 @@ def session(request, user, access, refresh):
 @throttle_classes([AnonRateThrottle])
 def auth(request, action):
     # No cross-origin requests: this header requires a CORS preflight.
-    if request.headers.get('X-HireFlow') != '1':
+    if request.headers.get('X-TalentOrbit') != '1':
         return Response({'detail':'Missing request header.'},status=403)
     token = request.COOKIES.get(COOKIE)
     if action == 'logout':

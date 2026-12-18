@@ -5,7 +5,7 @@ on:
     - cron: '13,43 * * * *'
 permissions: {}
 concurrency:
-  group: hireflow-scheduler
+  group: talentorbit-scheduler
   cancel-in-progress: false
 jobs:
   dispatch:

@@ -1,1 +1,1 @@
-{"name":"hireflow-local-ai","private":true,"type":"module","dependencies":{"node-llama-cpp":"3.22.4","@node-llama-cpp/linux-x64":"3.22.4"}}
+{"name":"talentorbit-local-ai","private":true,"type":"module","dependencies":{"node-llama-cpp":"3.22.4","@node-llama-cpp/linux-x64":"3.22.4"}}

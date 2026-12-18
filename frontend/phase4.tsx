@@ -49,7 +49,7 @@ function calendar(m: Meeting, name: string) {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//HireFlow//Interviews//EN",
+    "PRODID:-//TalentOrbit AI//Interviews//EN",
     "BEGIN:VEVENT",
     "UID:hireflow-" + m.id + "@localhost",
     "DTSTAMP:" + stamp(new Date().toISOString()),

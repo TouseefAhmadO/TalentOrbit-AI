@@ -41,7 +41,7 @@ from .models import Job
 class AccountTests(APITestCase):
     def setUp(self):
         self.fields = dict(name='Alex',email='alex@example.com',password='A-dummy_sample_92!')
-        self.client.credentials(HTTP_X_HIREFLOW='1')
+        self.client.credentials(HTTP_X_TALENTORBIT='1')
 
     def auth(self, action, **data):
         return self.client.post('/api/auth/'+action+'/',data,format='json')
@@ -52,7 +52,7 @@ class AccountTests(APITestCase):
         self.assertEqual(result.data['user']['role'],'Recruiter')
         self.org=Organization.objects.create(name='Org')
         Membership.objects.create(org=self.org,user_id=result.data['user']['id'])
-        self.client.credentials(HTTP_X_ORGANIZATION=str(self.org.pk),HTTP_AUTHORIZATION='Bearer '+result.data['access'],HTTP_X_HIREFLOW='1')
+        self.client.credentials(HTTP_X_ORGANIZATION=str(self.org.pk),HTTP_AUTHORIZATION='Bearer '+result.data['access'],HTTP_X_TALENTORBIT='1')
         return result
 
     def test_authentication_required(self):

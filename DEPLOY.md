@@ -1,4 +1,4 @@
-# HireFlow on Vercel
+# TalentOrbit AI on Vercel
 
 This is a personal portfolio demo. Use synthetic applicants. The local database, secrets, demo records and Qwen model are excluded from Git. The Vercel version falls back to an explicitly labelled text excerpt for PDFs. Use the local version for Qwen.
 
@@ -21,7 +21,7 @@ In Brevo, verify a sender address you control and generate an SMTP key. Use the 
 
 ## Google Calendar
 
-Enable Calendar API in your Google Cloud project. Configure the OAuth audience, add your test account and create a Web application OAuth client. Register the exact callback HIREFLOW_ORIGIN/api/google/callback/ including the final slash. Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in Vercel and redeploy. Choose Interviews → Calendar sync → Connect Google Calendar and approve in your browser. The app uses calendar.app.created and creates a dedicated secondary calendar. The only events it writes are the signed-in host's visible upcoming interviews. Changes flow from HireFlow to Google. It never imports unrelated Google events or adds attendees. Disconnect removes the stored refresh token; remove historical events and revoke access in Google separately. If authorization expires, disconnect and reconnect.
+Enable Calendar API in your Google Cloud project. Configure the OAuth audience, add your test account and create a Web application OAuth client. Register the exact callback HIREFLOW_ORIGIN/api/google/callback/ including the final slash. Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in Vercel and redeploy. Choose Interviews → Calendar sync → Connect Google Calendar and approve in your browser. The app uses calendar.app.created and creates a dedicated secondary calendar. The only events it writes are the signed-in host's visible upcoming interviews. Changes flow from TalentOrbit AI to Google. It never imports unrelated Google events or adds attendees. Disconnect removes the stored refresh token; remove historical events and revoke access in Google separately. If authorization expires, disconnect and reconnect.
 
 ## Background work
 

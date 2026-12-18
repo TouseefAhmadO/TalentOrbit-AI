@@ -250,7 +250,7 @@ function App({
           <i>
             <Layers />
           </i>
-          HireFlow <em>AI</em>
+          TalentOrbit <em>AI</em>
         </div>
         <nav>
           {[Columns3, Users, BriefcaseBusiness, CalendarDays, ChartColumn].map(

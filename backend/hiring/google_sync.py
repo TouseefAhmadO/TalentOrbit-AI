@@ -101,7 +101,7 @@ def callback(request):
                     grant_type='authorization_code',redirect_uri=settings.ORIGIN+CALLBACK)
                 encrypted=cipher().encrypt(tokens['refresh_token'].encode()).decode()
                 calendar=google('POST',BASE,tokens['access_token'],
-                    {'summary':'HireFlow · '+member.org.name,'timeZone':'UTC'}).json()
+                    {'summary':'TalentOrbit AI · '+member.org.name,'timeZone':'UTC'}).json()
                 GoogleConnection.objects.create(member=member,calendar_id=calendar['id'],
                     encrypted_token=encrypted)
                 sync_member(member.pk)

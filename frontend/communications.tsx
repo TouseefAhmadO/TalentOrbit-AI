@@ -161,8 +161,8 @@ function GoogleCalendar({ org }: { org: number }) {
       <h3>Google Calendar</h3>
       <p>
         {info?.connected
-          ? "Your upcoming hosted interviews sync to a dedicated HireFlow calendar."
-          : "Connect to add your upcoming interviews to a dedicated calendar. HireFlow sends candidate names, titles, times and locations to Google."}
+          ? "Your upcoming hosted interviews sync to a dedicated TalentOrbit AI calendar."
+          : "Connect to add your upcoming interviews to a dedicated calendar. TalentOrbit AI sends candidate names, titles, times and locations to Google."}
       </p>
       {info && !info.configured && (
         <small>
@@ -260,7 +260,7 @@ export function CalendarSettings({ org }: { org: number }) {
             <h3>Private subscription</h3>
             <p>
               Subscribe by URL in a calendar app to see your interviews. Updates
-              flow from HireFlow on your calendar’s refresh schedule.
+              flow from TalentOrbit AI on your calendar’s refresh schedule.
             </p>
             <p>
               Anyone with this private link can see event details. Only the

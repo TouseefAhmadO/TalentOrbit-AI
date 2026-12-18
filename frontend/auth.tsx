@@ -10,7 +10,7 @@ export type Member = {
 type Session = { access: string; user: Member };
 let active: Session | null = null;
 let refreshing: Promise<Session> | null = null;
-const channel = new BroadcastChannel("hireflow-account");
+const channel = new BroadcastChannel("talentorbit-account");
 function change(value: Session | null) {
   active = value;
   window.dispatchEvent(new Event("account"));
@@ -27,7 +27,7 @@ async function read(res: Response) {
 async function auth(action: string, body = {}) {
   const res = await fetch("/api/auth/" + action + "/", {
     method: "POST",
-    headers: { "Content-Type": "application/json", "X-HireFlow": "1" },
+    headers: { "Content-Type": "application/json", "X-TalentOrbit": "1" },
     body: JSON.stringify(body),
   });
   return read(res);
@@ -124,7 +124,7 @@ export function Account({
       setBusy(false);
     }
   }
-  if (loading) return <main>Opening HireFlow…</main>;
+  if (loading) return <main>Opening TalentOrbit AI…</main>;
   if (user) return children(user);
   return (
     <div className="login">
@@ -133,7 +133,7 @@ export function Account({
           <i>
             <Layers />
           </i>
-          HireFlow <em>AI</em>
+          TalentOrbit <em>AI</em>
         </div>
         <div className="pitch">
           <span>RECRUITING WORKSPACE</span>
@@ -229,7 +229,7 @@ export function Account({
             <ArrowRight />
           </button>
           <div className="switch">
-            {register ? "Already registered?" : "New to HireFlow?"}
+            {register ? "Already registered?" : "New to TalentOrbit AI?"}
             <button
               type="button"
               disabled={busy}
