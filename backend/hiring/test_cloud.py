@@ -79,3 +79,23 @@ class IntegrationTests(APITestCase):
         data=dict(name='A',email='user@example.test',password='Code-test-3266!')
         self.assertEqual(self.client.post('/api/auth/register/',data,format='json').status_code,403)
         self.assertEqual(self.client.post('/api/auth/register/',dict(data,registration_code='x'*32),format='json').status_code,200)
+
+
+class SummaryTests(APITestCase):
+    def test_central_experience_and_duplicates(self):
+        from .extractive import summarize_text
+        main = 'Built Python applications and deployed Django APIs.'
+        text = '\n'.join(['Enjoys reading classical literature.',
+            'Managed infrastructure cost estimates.',
+            'Led engineering workshops for peers.', main, main,
+            'Maintained Python APIs for retail customers.',
+            'Deployed new Django applications weekly.',
+            'Send correspondence to private@example.com'])
+        result = summarize_text(text)
+        self.assertEqual(result.count(main), 1)
+        self.assertNotIn('@', result)
+        self.assertLessEqual(len(result), 800)
+
+    def test_contact_only(self):
+        from .extractive import summarize_text
+        self.assertEqual(summarize_text('Contact email for job applications is person@example.test'), '')

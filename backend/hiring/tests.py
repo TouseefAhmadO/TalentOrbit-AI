@@ -283,4 +283,4 @@ class ScheduleTests(APITestCase):
             self.assertIn('Qwen',result['mode'])
             self.assertEqual(result['summary'],'Builds Python applications.')
             inference.side_effect=OSError()
-            self.assertIn('excerpt',upload().data['mode'])
+            self.assertIn('LexRank',upload().data['mode'])

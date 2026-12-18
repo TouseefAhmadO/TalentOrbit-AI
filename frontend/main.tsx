@@ -653,7 +653,7 @@ function App({
                     {summarizing ? "Reading résumé…" : "Generate AI summary"}
                   </button>
                   <small>
-                    Processed locally. Check the draft against the original
+                    Processed on the app server. Check the draft against the original
                     résumé.
                   </small>
                   <label>

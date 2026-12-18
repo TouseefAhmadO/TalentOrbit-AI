@@ -1,10 +1,10 @@
 # TalentOrbit AI on Vercel
 
-This is a personal portfolio demo. Use synthetic applicants. The local database, secrets, demo records and Qwen model are excluded from Git. The Vercel version falls back to an explicitly labelled text excerpt for PDFs. Use the local version for Qwen.
+This is a personal portfolio demo. Use synthetic applicants. The local database, secrets, demo records and Qwen model are excluded from Git. The Vercel version runs extractive LexRank summaries inside Django. Use the local version for Qwen.
 
 ## Vercel and PostgreSQL
 
-Import the private repository into a personal Vercel project, using the repository root and Other framework. The checked-in vercel.json builds Vite and sends API and calendar requests to the Django WSGI function. Use Node 24 and Python 3.12. Configure production secrets in Vercel, never in source or VITE_ variables. Do not share a production database or secrets with untrusted preview deployments.
+Import the repository into a personal Vercel project, using the repository root and Other framework. The checked-in vercel.json builds Vite and sends API and calendar requests to the Django WSGI function. Use Node 24 and Python 3.12. Configure production secrets in Vercel, never in source or VITE_ variables. Do not share a production database or secrets with untrusted preview deployments.
 
 - DATABASE_URL — Neon pooled PostgreSQL connection with TLS. Use the direct URL for migrations.
 - HIREFLOW_ORIGIN — exact production HTTPS origin, without a path or trailing slash. Set this after confirming the domain and redeploy.
@@ -25,4 +25,4 @@ Enable Calendar API in your Google Cloud project. Configure the OAuth audience, 
 
 ## Background work
 
-Bookings attempt immediate SMTP delivery and calendar sync. For retries and reminders, configure the private repository's Actions variables HIREFLOW_ORIGIN and HIREFLOW_SCHEDULER=enabled, plus the Actions secret HIREFLOW_CRON_SECRET matching Vercel. Set spending limits before enabling it. The workflow requests a batch twice an hour. Scheduled jobs may be delayed, so reminders are approximate. Pending sync processes up to five changed meetings per linked calendar per run. Check provider usage limits regularly. Do not run the local worker against the cloud database concurrently.
+Bookings attempt immediate SMTP delivery and calendar sync. For retries and reminders, configure the repository's Actions variables HIREFLOW_ORIGIN and HIREFLOW_SCHEDULER=enabled, plus the Actions secret HIREFLOW_CRON_SECRET matching Vercel. Set spending limits before enabling it. The workflow requests a batch twice an hour. Scheduled jobs may be delayed, so reminders are approximate. Pending sync processes up to five changed meetings per linked calendar per run. Check provider usage limits regularly. Do not run the local worker against the cloud database concurrently.

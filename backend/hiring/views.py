@@ -1,6 +1,6 @@
 from pathlib import Path
 import subprocess
-import re, json, os
+import json, os
 from urllib.request import Request, urlopen
 from django.shortcuts import get_object_or_404
 from rest_framework import serializers
@@ -10,6 +10,7 @@ from rest_framework.response import Response
 from pypdf import PdfReader
 from .models import Job,Candidate
 from .organizations import scope
+from .extractive import summarize_text
 
 class JobData(serializers.ModelSerializer):
     class Meta:
@@ -110,7 +111,7 @@ def summarize(request):
                 return Response({'summary':summary,'mode':'Local AI draft · Qwen'})
         except (OSError,subprocess.SubprocessError,ValueError,KeyError):
             pass
-    lines = re.split(r'(?<=[.!?])\s+|[•●]', ' '.join(text.split()))
-    excerpts = [s.strip() for s in lines if len(s)>35 and '@' not in s]
-    return Response({'summary':' '.join(excerpts[:3])[:800] or text[:500],
-                     'mode':'Text excerpt · AI unavailable'})
+    summary = summarize_text(text)
+    if not summary:
+        return Response({'file':'No usable experience sentences found. Enter a summary manually.'},status=400)
+    return Response({'summary':summary, 'mode':'LexRank · extractive draft'})
