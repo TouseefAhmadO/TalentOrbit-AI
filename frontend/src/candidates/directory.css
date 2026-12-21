@@ -1,0 +1,359 @@
+.clear-filters {
+  margin: -12px 0 10px;
+  color: var(--accent);
+  font-size: 13px;
+}
+.directory {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+.directory table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+  font-size: 13px;
+}
+.directory th,
+.directory td {
+  padding: 14px 10px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--line);
+}
+.directory th {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 570;
+}
+.directory th:first-child {
+  width: 28%;
+}
+.directory th:last-child {
+  width: 60px;
+}
+.directory th:nth-child(3) {
+  width: 134px;
+}
+.directory th:nth-child(5) {
+  width: 125px;
+}
+.directory tr:hover td {
+  background: var(--canvas);
+}
+.directory td:first-child button {
+  width: 100%;
+  text-align: left;
+  justify-content: start;
+}
+.directory td:first-child span {
+  min-width: 0;
+}
+.directory small {
+  font-size: 12px;
+}
+.directory .tags {
+  margin: 0;
+}
+.stage-picker {
+  position: relative;
+  display: inline-flex;
+  border-radius: 20px;
+}
+.stage-picker:focus-within {
+  outline: 2px solid var(--accent);
+}
+.stage-picker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+}
+.stage-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border-radius: 22px;
+  background: var(--tone, #efeff5);
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.stage-picker .stage-badge::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+  margin: -3px 2px 0;
+}
+.directory-pages {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 10px;
+  padding: 12px 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.directory-pages button {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.lane .card {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  gap: 15px;
+  min-height: 146px;
+  cursor: grab;
+  padding: 0;
+}
+.lane .card:active {
+  cursor: grabbing;
+}
+.lane .card .tags {
+  margin: 0;
+}
+.lane .date {
+  margin-top: auto;
+  color: var(--muted);
+  font-size: 11px;
+}
+.lane time {
+  margin-right: auto;
+}
+.lane .avatar {
+  width: 36px;
+  height: 36px;
+  font-size: 12px;
+}
+.lane .right {
+  width: 15px;
+  color: #9392aa;
+}
+.lane .title {
+  font-size: 14px;
+}
+.lane .row {
+  gap: 9px;
+}
+.lanehead {
+  padding-inline: 7px;
+}
+.lane .empty {
+  border: 1px dashed #77799855;
+  border-radius: 12px;
+  font-size: 13px;
+}
+.profile-drawer,
+.job-dialog {
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  box-shadow: var(--elevated);
+  border-radius: 18px;
+  max-width: 100vw;
+}
+.profile-drawer {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: none;
+  width: min(100%, 530px);
+  border-radius: 0;
+}
+.profile-drawer::backdrop,
+.job-dialog::backdrop {
+  background: #16152c66;
+  backdrop-filter: blur(3px);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.profile-drawer form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100%;
+  overflow: visible;
+  max-height: none;
+  border-radius: 0;
+  padding: 0 26px;
+}
+.profile-drawer section,
+.profile-drawer footer {
+  position: sticky;
+  z-index: 1;
+  background: var(--surface);
+  padding: 18px 0;
+}
+.profile-drawer section {
+  top: 0;
+  border-bottom: 1px solid var(--line);
+  justify-content: start;
+  overflow-wrap: anywhere;
+}
+.profile-drawer section button {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.profile-drawer footer {
+  bottom: 0;
+  border-top: 1px solid var(--line);
+}
+.profile-drawer h3 {
+  margin-top: 24px;
+  font-size: 15px;
+}
+.profile-drawer :is(input, textarea, select) {
+  border-radius: var(--radius);
+  padding: 11px;
+  scroll-margin: 100px;
+}
+.profile-drawer textarea {
+  line-height: 1.5;
+}
+@media (max-width: 900px) {
+  .directory :is(th, td):nth-child(4) {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .directory table,
+  .directory tbody {
+    display: block;
+  }
+  .directory thead {
+    display: none;
+  }
+  .directory tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .directory td {
+    border: none;
+    padding: 4px;
+  }
+  .directory td:first-child button {
+    padding: 0;
+  }
+  .directory td:nth-child(3) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .directory td:last-child {
+    grid-row: 1;
+    grid-column: 2;
+    justify-self: end;
+  }
+  .directory td:first-child {
+    grid-column: 1/-1;
+    grid-row: 1;
+    padding-right: 40px;
+  }
+  .directory td:nth-child(5) {
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .profile-drawer form {
+    padding: 0 16px;
+  }
+  .profile-drawer .pair {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .profile-drawer[open] {
+    animation: drawer-in 0.2s ease-out;
+  }
+  @keyframes drawer-in {
+    from {
+      transform: translateX(40px);
+      opacity: 0;
+    }
+  }
+}
+
+.card-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  padding: 16px 13px;
+  gap: 15px;
+  cursor: grab;
+  flex: 1;
+}
+.card-profile:active {
+  cursor: grabbing;
+}
+.card-profile .date {
+  padding-right: 24px;
+  flex-wrap: wrap;
+}
+.lane .stage-picker {
+  position: absolute;
+  bottom: 8px;
+  right: 7px;
+}
+.move-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: var(--muted);
+  background: var(--canvas);
+}
+.move-icon svg {
+  width: 14px;
+  height: 14px;
+}
+.stage-picker:hover .move-icon {
+  color: var(--accent);
+  background: var(--tint);
+}
+.lanehead > svg {
+  stroke-width: 2.4;
+}
+.lane .card:hover {
+  border-color: #b9a8fd;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lane .card:hover {
+    transform: none;
+  }
+}
+dialog footer {
+  flex-wrap: wrap;
+}
+dialog footer [role="alert"] {
+  flex-basis: 100%;
+  margin: 0;
+  overflow-wrap: anywhere;
+  max-height: 16vh;
+  overflow: auto;
+}
+.show-more {
+  background: var(--surface);
+  border-radius: var(--radius);
+  color: var(--accent);
+  font-size: 13px;
+  width: 100%;
+  padding: 12px 6px;
+}
+.lane .show-more {
+  margin-top: 12px;
+}
+.summary-grid .show-more {
+  grid-column: 1/-1;
+  justify-self: center;
+}

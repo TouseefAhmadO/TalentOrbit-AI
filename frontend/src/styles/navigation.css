@@ -1,0 +1,96 @@
+@media (min-width: 1101px) {
+  .sidebar + .workspace-content {
+    margin-left: var(--rail);
+  }
+}
+.workspace-content {
+  margin-left: 0;
+}
+.workspace-content main {
+  padding: 30px var(--gutter);
+}
+.workspace-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 10px var(--gutter);
+}
+.workspace-top .orgbar {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 0;
+  border: 0;
+}
+.workspace-top .bell {
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+.workspace-top .orgbar > svg,
+.jobs .card > svg,
+.metrics svg,
+.panel.empty > svg {
+  background: var(--tint);
+  color: var(--accent);
+  padding: 9px;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+}
+@media (max-width: 650px) {
+  .account-row div,
+  .account-row .avatar,
+  .workspace-top .orgbar > svg {
+    display: none;
+  }
+  .workspace-top {
+    gap: 6px;
+    padding: 4px 12px;
+  }
+  .workspace-top .orgbar {
+    gap: 2px;
+  }
+  .workspace-top .orgbar button {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .workspace-top .orgbar select {
+    min-width: 0;
+  }
+  .workspace-content main {
+    padding: 22px 14px;
+  }
+  .sidebar nav {
+    gap: 2px;
+  }
+  .sidebar {
+    padding-inline: 10px;
+  }
+  .sidebar nav button {
+    flex-direction: column;
+    font-size: 11px;
+    flex: 1 0 auto;
+    padding: 8px 3px;
+    height: auto;
+  }
+  .sidebar .brand {
+    padding: 0;
+  }
+}
+@media (max-width: 900px) {
+  .sidebar nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .sidebar nav button {
+    justify-content: center;
+    gap: 5px;
+  }
+}
+@media (max-width: 360px) {
+  .sidebar nav button {
+    font-size: 10px;
+  }
+}

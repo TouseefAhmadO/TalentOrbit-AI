@@ -1,0 +1,281 @@
+.overview {
+  max-width: 1580px;
+}
+.page-title {
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.overview-stats,
+.overview-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 24px;
+}
+.overview-stats > :is(button, article),
+.overview-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  box-shadow: var(--shadow);
+  text-align: left;
+  padding: 20px;
+}
+.overview-stats > :is(button, article) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  justify-items: start;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.overview-stats > :is(button, article):first-child {
+  color: white;
+  border: none;
+  background:
+    radial-gradient(ellipse 68% 118% at 100% 98%, #9670ff, transparent 80%),
+    linear-gradient(115deg, #4b32c8, #6c4bf5);
+}
+.overview-stats > button:hover,
+.overview-row:hover {
+  box-shadow: 0 0 0 2px #8668ff40;
+}
+.overview-stats svg:first-child,
+.schedule-empty > svg {
+  width: 38px;
+  height: 38px;
+  padding: 9px;
+  border-radius: 12px;
+  background: var(--tint);
+  color: var(--accent);
+}
+.overview-stats > :is(button, article):first-child svg:first-child {
+  background: #ffffff30;
+  color: white;
+}
+.overview-stats > :is(button, article):nth-child(3) svg:first-child {
+  background: #fff2de;
+  color: #b36917;
+}
+.overview-stats > :is(button, article):nth-child(4) svg:first-child {
+  background: #d9f8ed;
+  color: #107a60;
+}
+.overview-stats strong {
+  grid-column: 1/-1;
+  font-size: 32px;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  color: var(--ink);
+}
+.overview-stats > :is(button, article):first-child strong {
+  color: white;
+}
+.overview-grid {
+  grid-template-columns: minmax(0, 1.35fr) minmax(354px, 1fr);
+  margin-top: 18px;
+}
+.overview-panel {
+  padding: 22px 24px;
+  min-width: 0;
+}
+.overview-panel h2 {
+  font-size: 17px;
+  letter-spacing: -0.03em;
+  font-weight: 650;
+}
+.overview-panel section {
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.overview-panel section button,
+.schedule-empty button {
+  font-size: 12px;
+  color: var(--accent);
+  padding: 6px 0;
+  gap: 3px;
+}
+.overview-panel select {
+  font-size: 12px;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.overview-panel p,
+.schedule-empty {
+  color: var(--muted);
+  font-size: 13px;
+}
+.overview-panel strong {
+  font-size: 23px;
+  color: var(--ink);
+}
+.activity-plot {
+  position: relative;
+  height: 140px;
+  margin: 20px 16px 10px 30px;
+  background: repeating-linear-gradient(
+    to top,
+    var(--line) 0 1px,
+    transparent 1px 25%
+  );
+}
+.activity-plot svg {
+  width: 100%;
+  height: 100%;
+  color: var(--accent);
+  overflow: visible;
+}
+.data-point {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px white;
+  transform: translate(-50%, 50%);
+}
+.data-point b {
+  display: none;
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: var(--night);
+  color: white;
+  font-size: 11px;
+}
+.data-point:is(:focus, :hover) {
+  z-index: 1;
+}
+.data-point:is(:focus, :hover) b {
+  display: block;
+}
+.axis {
+  position: relative;
+  margin: 0 16px 0 30px;
+  height: 15px;
+}
+.axis span,
+.y-tick {
+  position: absolute;
+  white-space: nowrap;
+  font-size: 11px;
+  color: var(--muted);
+  transform: translateX(-50%);
+}
+.y-tick {
+  right: calc(100% + 10px);
+  transform: translateY(50%);
+}
+[data-days="30"] .data-point:not(:hover, :focus) {
+  width: 5px;
+  height: 5px;
+  box-shadow: none;
+}
+.distribution {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+  min-height: 215px;
+}
+.ring {
+  width: 100%;
+  max-width: 180px;
+  aspect-ratio: 1;
+  margin: auto;
+  border-radius: 50%;
+  background: var(--tint);
+  padding: 12%;
+}
+.ring div {
+  display: grid;
+  place-content: center;
+  height: 100%;
+  background: var(--surface);
+  border-radius: 50%;
+  text-align: center;
+  font-size: 26px;
+  font-weight: 650;
+}
+.ring small {
+  margin: 0;
+}
+.distribution button {
+  width: 100%;
+  justify-content: start;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 9px 4px;
+}
+.distribution button:hover {
+  background: var(--canvas);
+}
+.distribution i,
+.stage-badge i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.distribution b {
+  margin-left: auto;
+  color: var(--ink);
+}
+.overview-row {
+  width: 100%;
+  padding: 12px 4px;
+  justify-content: start;
+  text-align: left;
+  border-top: 1px solid var(--line);
+  gap: 12px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.overview-row small {
+  font-size: 12px;
+}
+.overview-row time,
+.overview-row .stage-badge {
+  margin-left: auto;
+  font-size: 12px;
+}
+.schedule-empty {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 50px 0;
+}
+@media (max-width: 850px) {
+  .overview-grid {
+    grid-template-columns: 100%;
+  }
+  .overview-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .overview-stats,
+  .overview-grid {
+    gap: 10px;
+  }
+  .overview-panel,
+  .overview-stats > :is(button, article) {
+    padding: 15px;
+  }
+  .overview-stats > :is(button, article) {
+    gap: 8px;
+  }
+  .overview-stats svg:nth-child(2) {
+    display: none;
+  }
+  .overview-stats > :is(button, article) {
+    grid-template-columns: 1fr;
+  }
+  .overview-stats strong {
+    font-size: 26px;
+  }
+}

@@ -1,0 +1,54 @@
+import { type FormEvent, useEffect, useState } from "react";
+import { currentMember, refresh, signIn } from "../shared/client";
+import type { Member } from "../shared/types";
+import { errorMessage } from "../shared/utils";
+
+export function useAccount() {
+  const [user, setUser] = useState<Member | null>(null),
+    [loading, setLoading] = useState(true),
+    [register, setRegister] = useState(false),
+    [error, setError] = useState(""),
+    [busy, setBusy] = useState(false),
+    [show, setPasswordVisible] = useState(false);
+  useEffect(() => {
+    function update() {
+      setUser(currentMember());
+      setRegister(false);
+      setPasswordVisible(false);
+      setError("");
+    }
+    window.addEventListener("account", update);
+    refresh()
+      .catch(() => {})
+      .finally(() => setLoading(false));
+    return () => window.removeEventListener("account", update);
+  }, []);
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setBusy(true);
+    setError("");
+    try {
+      await signIn(
+        register ? "register" : "login",
+        new FormData(e.currentTarget),
+      );
+    } catch (err) {
+      setError(errorMessage(err));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return {
+    user,
+    loading,
+    register,
+    setRegister,
+    error,
+    setError,
+    busy,
+    show,
+    setPasswordVisible,
+    submit,
+  };
+}

@@ -1,0 +1,126 @@
+.resume-banner {
+  background:
+    radial-gradient(ellipse 55% 220% at 90% 120%, #8454f9, transparent),
+    linear-gradient(110deg, var(--night), #4732ba);
+  color: white;
+  border-radius: 18px;
+  gap: 18px;
+  justify-content: start;
+  flex-wrap: wrap;
+  padding: 26px;
+  margin-top: 24px;
+}
+.resume-banner svg {
+  background: #ffffff20;
+  padding: 12px;
+  border-radius: 14px;
+  width: 50px;
+  height: 50px;
+}
+.resume-banner h2 {
+  font-size: 19px;
+}
+.resume-banner p {
+  margin: 7px 0 0;
+  color: #e1def9;
+  line-height: 1.5;
+  font-size: 13px;
+}
+.resume-banner progress {
+  margin-left: auto;
+  accent-color: #9af2d7;
+  max-width: 100%;
+}
+.resume-queue .tools button {
+  border-radius: 10px;
+  font-size: 13px;
+  padding: 10px;
+}
+.resume-queue .tools [aria-pressed="true"] {
+  background: var(--tint);
+  color: var(--accent);
+}
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 14px;
+}
+.summary-grid article {
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+.summary-grid section {
+  justify-content: start;
+  font-weight: 620;
+  margin: 0;
+}
+.summary-grid section small {
+  font-size: 12px;
+  margin-top: 4px;
+}
+.summary-grid .stage-badge {
+  margin-left: auto;
+}
+.summary-grid p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.6;
+}
+.summary-grid button {
+  margin-top: auto;
+  align-self: start;
+  padding-left: 0;
+  color: var(--accent);
+  font-size: 13px;
+}
+.resume-tool .pdf-drop {
+  position: relative;
+  text-align: center;
+  justify-items: center;
+  gap: 5px;
+  padding: 22px;
+  background: #f7f5ff;
+  border: 1px dashed #afa1ed;
+  border-radius: 14px;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+.pdf-drop strong {
+  max-width: 100%;
+}
+.pdf-drop svg {
+  width: 23px;
+  height: 23px;
+}
+.pdf-drop input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.pdf-drop:focus-within {
+  outline: 2px solid var(--accent);
+}
+.resume-tool small {
+  line-height: 1.55;
+  font-size: 12px;
+}
+.resume-tool [role="status"]:not(:empty) {
+  margin-top: 16px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 550;
+}
+.resume-tool progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.resume-tool > button:last-child {
+  color: var(--accent);
+  font-size: 12px;
+}

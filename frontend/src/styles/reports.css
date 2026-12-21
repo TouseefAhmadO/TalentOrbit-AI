@@ -1,0 +1,212 @@
+.report {
+  max-width: 1360px;
+}
+.report select {
+  background: var(--surface);
+  font-size: 14px;
+  padding: 10px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  max-width: 100%;
+}
+.panel {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  margin-top: 18px;
+  overflow-wrap: anywhere;
+}
+.panel h3 {
+  font-size: 17px;
+  font-weight: 640;
+  letter-spacing: -0.025em;
+}
+.metrics,
+.charts,
+.trend {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.metrics {
+  margin-top: 12px;
+}
+.metrics svg,
+.report a {
+  color: #6547da;
+}
+.metrics svg {
+  width: 22px;
+  height: 22px;
+}
+.metrics h2 {
+  margin-top: 8px;
+  font-size: 32px;
+}
+.metrics small {
+  margin-top: 16px;
+}
+.charts {
+  grid-template-columns: 1fr 1fr;
+}
+.trend {
+  grid-template-columns: repeat(14, 1fr);
+  align-items: end;
+  margin-top: 22px;
+  text-align: center;
+  gap: 1.5%;
+}
+.trend i {
+  background: linear-gradient(#937af6, #6648db);
+  width: 100%;
+  max-width: 58px;
+  margin: 7px auto;
+  border-radius: 5px;
+}
+.trend b,
+.trend small {
+  font-size: 12px;
+}
+.bar {
+  display: grid;
+  grid-template-columns: 38% 1fr 30px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  font-size: 13px;
+}
+.bar b {
+  text-align: right;
+}
+.bar div,
+.bar i {
+  background: #f0eef9;
+  border-radius: 6px;
+  height: 9px;
+}
+.bar i {
+  background: #795ae6;
+}
+.tabs,
+.actions,
+.meeting {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.tabs {
+  margin: 26px 0 18px;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+}
+.tabs .active {
+  border-bottom: 2px solid;
+}
+.meeting > div:first-child {
+  min-width: 180px;
+}
+.actions {
+  margin-left: auto;
+  gap: 4px;
+}
+.actions button {
+  color: #5a42bb;
+  background: #f4f1ff;
+  border-radius: 8px;
+}
+.actions button:last-child {
+  color: #ab3245;
+  background: #fff4f6;
+}
+.report a {
+  display: block;
+  margin-top: 7px;
+}
+.report section {
+  flex-wrap: wrap;
+}
+@media (max-width: 1210px) {
+  header {
+    height: auto;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    gap: 8px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    height: 44px;
+  }
+}
+@media (max-width: 740px) {
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .metrics .panel {
+    margin-top: 4px;
+  }
+  .charts {
+    display: block;
+  }
+  .panel {
+    padding: 15px;
+  }
+  .trend small,
+  .trend b {
+    font-size: 10px;
+  }
+  .actions {
+    margin: 0;
+  }
+  .tabs button,
+  .actions button {
+    font-size: 12px;
+    padding: 7px 5px;
+  }
+  nav {
+    gap: 12px;
+  }
+  nav button {
+    padding-inline: 0;
+  }
+  .meeting {
+    display: grid;
+  }
+}
+.trend i,
+.bar i {
+  display: block;
+  background: linear-gradient(120deg, #608fff, var(--accent));
+}
+.panel {
+  box-shadow: var(--shadow);
+}
+.metrics .panel:first-child {
+  background: linear-gradient(125deg, #173cc3, #3060ee);
+  color: white;
+}
+.metrics .panel:first-child small {
+  color: white;
+}
+.metrics .panel:nth-child(2) svg {
+  background: #fff1d8;
+  color: #ab6003;
+}
+.metrics .panel:nth-child(3) svg {
+  background: #f0eaff;
+  color: #7143d7;
+}
+.metrics .panel:nth-child(4) svg {
+  background: #ddf8ef;
+  color: #138263;
+}
+.panel.empty {
+  padding: 60px 15px;
+}
+.panel.empty h3 {
+  margin-top: 14px;
+  color: var(--ink);
+}

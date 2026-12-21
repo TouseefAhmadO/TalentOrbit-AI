@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /calendar/
+
+Sitemap: https://talentorbitai.vercel.app/sitemap.xml

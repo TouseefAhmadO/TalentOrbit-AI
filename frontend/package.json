@@ -5,7 +5,11 @@
   "main": "index.js",
   "scripts": {
     "build": "tsc --noEmit && vite build",
-    "dev": "vite"
+    "dev": "vite",
+    "test": "node --test tests/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "format:check": "prettier --check src tests index.html tsconfig.json",
+    "test:ui": "npm run build && ../.venv/bin/python tests/ui_server.py"
   },
   "keywords": [],
   "author": "",
@@ -22,6 +26,7 @@
     "vite": "^8.4.4"
   },
   "devDependencies": {
+    "playwright": "^1.66.1",
     "prettier": "^3.10.3"
   }
 }
