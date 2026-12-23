@@ -1,7 +1,7 @@
+import { WorkspaceLoading } from "./workspace/WorkspaceLoading";
 import "./styles/index.css";
 import { createRoot } from "react-dom/client";
 import { lazy } from "react";
-import { SessionLoader } from "./auth/SessionLoader";
 import { LoadBoundary } from "./shared/LoadBoundary";
 import { Account } from "./auth/Account";
 import { Workspace } from "./workspace/Workspace";
@@ -16,7 +16,7 @@ createRoot(document.getElementById("root")!).render(
     {(user) => (
       <Workspace key={user.id} user={user}>
         {(org, switcher) => (
-          <LoadBoundary fallback={<SessionLoader label="Loading workspaces" />}>
+          <LoadBoundary fallback={<WorkspaceLoading />}>
             <App
               key={org.id}
               org={org}

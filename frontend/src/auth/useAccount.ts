@@ -3,7 +3,11 @@ import { currentMember, refresh, signIn } from "../shared/client";
 import type { Member } from "../shared/types";
 import { errorMessage } from "../shared/utils";
 
+const sessionHint = "talentorbit.sessionHint";
 export function useAccount() {
+  const [restoringWorkspace] = useState(
+    () => sessionStorage.getItem(sessionHint) === "1",
+  );
   const [user, setUser] = useState<Member | null>(null),
     [loading, setLoading] = useState(true),
     [register, setRegister] = useState(false),
@@ -12,7 +16,10 @@ export function useAccount() {
     [show, setPasswordVisible] = useState(false);
   useEffect(() => {
     function update() {
-      setUser(currentMember());
+      const member = currentMember();
+      setUser(member);
+      if (member) sessionStorage.setItem(sessionHint, "1");
+      else sessionStorage.removeItem(sessionHint);
       setRegister(false);
       setPasswordVisible(false);
       setError("");
@@ -25,6 +32,7 @@ export function useAccount() {
   }, []);
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (busy) return;
     setBusy(true);
     setError("");
     try {
@@ -41,6 +49,7 @@ export function useAccount() {
 
   return {
     user,
+    restoringWorkspace,
     loading,
     register,
     setRegister,

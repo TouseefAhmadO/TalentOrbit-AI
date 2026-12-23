@@ -43,15 +43,91 @@
         "image": "https://talentorbitai.vercel.app/social.jpg"
       }
     </script>
+    <script>
+      let initialTheme;
+      try {
+        initialTheme = localStorage.getItem("talentorbit.theme");
+      } catch {}
+      document.documentElement.dataset.theme =
+        initialTheme ||
+        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    </script>
+    <style>
+      html {
+        background: #fff;
+      }
+      html[data-theme="dark"] {
+        background: #1a1c2d;
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+      }
+      .startup {
+        display: grid;
+        grid-template-columns: 49% 51%;
+        min-height: 100svh;
+      }
+      .startup-panel {
+        background: radial-gradient(
+          ellipse at bottom right,
+          #7950ff,
+          #15132f 75%
+        );
+      }
+      .startup-form {
+        align-self: center;
+        justify-self: center;
+        width: min(402px, 80%);
+        display: grid;
+        gap: 14px;
+      }
+      .startup-form i {
+        height: 14px;
+        border-radius: 8px;
+        background: #e6ebf4;
+      }
+      .startup-form i:first-child {
+        width: 60%;
+        height: 42px;
+      }
+      .startup-form i:nth-child(n + 3) {
+        height: 51px;
+      }
+      html[data-theme="dark"] .startup-form i {
+        background: #30324b;
+      }
+      @media (max-width: 850px) {
+        .startup {
+          display: block;
+        }
+        .startup-panel {
+          height: 90px;
+          background: transparent;
+        }
+        .startup-form {
+          margin: 40px auto;
+        }
+      }
+    </style>
   </head>
   <body>
     <div id="root">
-      <h1>TalentOrbit AI</h1>
-      <p>
-        Track candidates, review résumés and schedule interviews in your team’s
-        recruiting workspace.
-      </p>
-      <noscript>Enable JavaScript to sign in.</noscript>
+      <div class="startup" role="status" aria-label="Loading TalentOrbit AI">
+        <div class="startup-panel" aria-hidden="true"></div>
+        <div class="startup-form" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <noscript
+        ><style>
+          .startup {
+            display: none;
+          }
+        </style>
+        <h1>TalentOrbit AI</h1>
+        <p>Enable JavaScript to sign in.</p></noscript
+      >
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

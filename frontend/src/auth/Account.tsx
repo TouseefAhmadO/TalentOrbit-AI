@@ -1,3 +1,5 @@
+import { WorkspaceLoading } from "../workspace/WorkspaceLoading";
+import { LoadingBlock, Skeleton } from "../shared/Skeleton";
 import { ThemeToggle } from "../shared/ThemeToggle";
 import {
   UserPlus,
@@ -6,9 +8,9 @@ import {
   Eye,
   EyeOff,
   LockKeyhole,
+  LoaderCircle,
   Mail,
 } from "lucide-react";
-import { SessionLoader } from "./SessionLoader";
 import type { Member } from "../shared/types";
 import { WelcomePanel } from "./WelcomePanel";
 import { useAccount } from "./useAccount";
@@ -22,6 +24,7 @@ export function Account({
   const {
     user,
     loading,
+    restoringWorkspace,
     register,
     setRegister,
     error,
@@ -31,18 +34,25 @@ export function Account({
     setPasswordVisible,
     submit,
   } = useAccount();
-  if (loading) return <SessionLoader label="Checking session" />;
   if (user) return children(user);
+  if (loading && restoringWorkspace) return <WorkspaceLoading />;
   return (
-    <>
-      {busy && (
-        <SessionLoader label={register ? "Creating account" : "Signing in"} />
-      )}
-      <main className="login" hidden={busy}>
-        <ThemeToggle />
-        <WelcomePanel />
-        <div className="entry">
-          <form key={String(register)} onSubmit={submit}>
+    <main className="login">
+      <ThemeToggle />
+      <WelcomePanel />
+      <div className="entry">
+        {loading ? (
+          <LoadingBlock label="Checking session">
+            <Skeleton width="60%" height={42} />
+            <Skeleton width="76%" />
+            <Skeleton width="28%" />
+            <Skeleton height={51} />
+            <Skeleton width="22%" />
+            <Skeleton height={51} />
+            <Skeleton height={52} />
+          </LoadingBlock>
+        ) : (
+          <form key={String(register)} onSubmit={submit} aria-busy={busy}>
             {register && <UserPlus className="entry-symbol" />}
             <h2>{register ? "Create your account" : "Welcome back"}</h2>
             <p>
@@ -56,6 +66,7 @@ export function Account({
                 <input
                   autoComplete="name"
                   name="name"
+                  readOnly={busy}
                   maxLength={100}
                   placeholder="Your full name"
                   required
@@ -69,6 +80,7 @@ export function Account({
                 <input
                   type="email"
                   name="email"
+                  readOnly={busy}
                   maxLength={150}
                   autoComplete="username"
                   placeholder="you@company.com"
@@ -83,6 +95,7 @@ export function Account({
                   <input
                     type="password"
                     name="registration_code"
+                    readOnly={busy}
                     required
                     autoComplete="off"
                     placeholder="Provided by the workspace operator"
@@ -95,6 +108,7 @@ export function Account({
               <input
                 id="password"
                 name="password"
+                readOnly={busy}
                 type={show ? "text" : "password"}
                 autoComplete={register ? "new-password" : "current-password"}
                 placeholder={
@@ -113,8 +127,18 @@ export function Account({
             </div>
             {error && <p role="alert">{error}</p>}
             <button className="primary" disabled={busy}>
-              {register ? "Create account" : "Sign in"}
-              <ArrowRight />
+              {busy
+                ? register
+                  ? "Creating account…"
+                  : "Signing in…"
+                : register
+                  ? "Create account"
+                  : "Sign in"}
+              {busy ? (
+                <LoaderCircle className="submit-spinner" aria-hidden="true" />
+              ) : (
+                <ArrowRight aria-hidden="true" />
+              )}
             </button>
             <div className="switch">
               {register ? "Already registered?" : "New to TalentOrbit?"}
@@ -134,8 +158,8 @@ export function Account({
               <ShieldCheck /> Private access for your hiring team
             </div>
           </form>
-        </div>
-      </main>
-    </>
+        )}
+      </div>
+    </main>
   );
 }

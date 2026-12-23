@@ -152,8 +152,15 @@
     font-size: 16px;
   }
 }
-.login[hidden] {
-  display: none;
+@media (prefers-reduced-motion: no-preference) {
+  .submit-spinner {
+    animation: submit-spin 0.8s linear infinite;
+  }
+  @keyframes submit-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
 }
 @media (max-width: 850px) and (max-height: 740px) {
   .entry {

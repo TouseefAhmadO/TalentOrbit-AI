@@ -41,6 +41,25 @@ async function testRecruiting(page) {
   await page.fill("dialog [name=skills]", "React, Python");
   await page.click("dialog .primary");
   await page.waitForSelector(".overview-row");
+  await navigate(page, "Candidates");
+  await button(page, "Edit Taylor Example").click();
+  await page.fill("dialog [name=notes]", "QA recruiter note");
+  await page.click("dialog .primary");
+  await page.locator("dialog").waitFor({ state: "hidden" });
+  await page.reload();
+  await navigate(page, "Candidates");
+  await button(page, "Edit Taylor Example").click();
+  assert.equal(
+    await page.locator("dialog [name=notes]").inputValue(),
+    "QA recruiter note",
+  );
+  await page.keyboard.press("Escape");
+  await button(page, "Add candidate").click();
+  await page.fill("dialog [name=name]", "Duplicate Example");
+  await page.fill("dialog [name=email]", "applicant@example.test");
+  await page.click("dialog .primary");
+  await page.getByRole("dialog").getByRole("alert").waitFor();
+  await page.keyboard.press("Escape");
   await navigate(page, "Jobs");
   await page.click(".jobs .card");
   await page
@@ -56,7 +75,36 @@ async function testRecruiting(page) {
   await page.waitForSelector('.stage-picker [data-stage="Interview"]');
   await navigate(page, "AI Résumés");
   await button(page, "Add summary").click();
-  await page.fill("dialog [name=summary]", "Reviewed Python experience");
+  const upload = page.getByLabel("Résumé PDF");
+  await upload.setInputFiles({
+    name: "invalid.txt",
+    mimeType: "text/plain",
+    buffer: Buffer.from("invalid"),
+  });
+  await button(page, "Generate AI summary").click();
+  await page.getByRole("dialog").getByRole("alert").waitFor();
+  const pdf = await browser.newPage();
+  await pdf.setContent(
+    "<p>Taylor Example built React interfaces and Django APIs for inventory reporting. Taylor maintained PostgreSQL queries, wrote Python tests, and documented deployment procedures for the engineering team.</p>",
+  );
+  await upload.setInputFiles({
+    name: "resume.pdf",
+    mimeType: "application/pdf",
+    buffer: await pdf.pdf(),
+  });
+  await pdf.close();
+  const summaryResponse = page.waitForResponse(
+    (r) => r.url().endsWith("/api/summary/") && r.request().method() === "POST",
+    { timeout: 120000 },
+  );
+  await button(page, "Generate AI summary").click();
+  assert.ok((await summaryResponse).ok());
+  const summary = page.locator("dialog [name=summary]");
+  await summary.filter({ visible: true }).waitFor();
+  await page.waitForFunction(
+    () => document.querySelector("[name=summary]").value.trim().length > 0,
+  );
+  await summary.fill("Reviewed Python experience");
   await page.click("dialog .primary");
   await page.getByText("Reviewed Python experience").waitFor();
   console.log(
@@ -73,6 +121,15 @@ async function testInterviews(page) {
   const day = new Date(Date.now() + 2 * 86400000).toISOString().slice(0, 10);
   await page.fill("dialog [name=start]", day + "T11:00");
   await button(page, "Save interview").click();
+  const download = page.waitForEvent("download");
+  await button(page, "Download calendar event").click();
+  assert.match((await download).suggestedFilename(), /\.ics$/);
+  await button(page, "Schedule interview").click();
+  await page.selectOption("dialog [name=candidate]", { index: 1 });
+  await page.fill("dialog [name=start]", day + "T11:00");
+  await button(page, "Save interview").click();
+  await page.getByRole("dialog").getByRole("alert").waitFor();
+  await page.keyboard.press("Escape");
   await button(page, "Reschedule").click();
   await page.fill("dialog [name=start]", day + "T12:30");
   await button(page, "Save interview").click();
@@ -82,6 +139,8 @@ async function testInterviews(page) {
   await page.waitForSelector('[data-status="Cancelled"]');
   await page.click(".bell");
   await page.waitForSelector(".notices details");
+  await button(page, "Mark all read").click();
+  await page.getByText("0 unread", { exact: true }).waitFor();
   await page.keyboard.press("Escape");
   await page.waitForSelector(".bell:focus");
   await page.route(
@@ -118,6 +177,65 @@ async function testTeam(page) {
   await navigate(recruiter, "Jobs");
   await recruiter.waitForSelector(".jobs .card");
   assert.equal(await button(recruiter, "New job").count(), 0);
+  await navigate(recruiter, "Candidates");
+  await recruiter.getByText("No matching candidates").waitFor();
+  await button(recruiter, "Add candidate").click();
+  await recruiter.fill("dialog [name=name]", "Recruiter Candidate");
+  await recruiter.fill(
+    "dialog [name=email]",
+    "recruiter-candidate@example.test",
+  );
+  await recruiter.click("dialog .primary");
+  await recruiter
+    .getByText("recruiter-candidate@example.test", { exact: true })
+    .waitFor();
+  await recruiter.selectOption(".stage-picker select", "Interview");
+  await recruiter.waitForSelector('.stage-picker [data-stage="Interview"]');
+  await navigate(recruiter, "AI Résumés");
+  await button(recruiter, "Add summary").click();
+  await recruiter.fill("dialog [name=summary]", "Reviewed candidate summary");
+  await recruiter.click("dialog .primary");
+  await recruiter.getByText("Reviewed candidate summary").waitFor();
+  await navigate(recruiter, "Interviews");
+  await button(recruiter, "Schedule interview").click();
+  await recruiter.selectOption("dialog [name=candidate]", { index: 1 });
+  const day = new Date(Date.now() + 86400000 * 3).toISOString().slice(0, 10);
+  await recruiter.fill("dialog [name=start]", day + "T14:30");
+  await button(recruiter, "Save interview").click();
+  await recruiter.waitForSelector(".meeting");
+  await page.reload();
+  await navigate(page, "Candidates");
+  await page
+    .getByText("recruiter-candidate@example.test", { exact: true })
+    .waitFor();
+  await navigate(page, "Team");
+  const role = page.getByLabel("Role for Recruiter Example");
+  for (const next of ["Admin", "Recruiter"]) {
+    page.once("dialog", (dialog) => dialog.accept());
+    const changed = page.waitForResponse(
+      (r) => r.url().endsWith("/api/team/") && r.request().method() === "PATCH",
+    );
+    await role.selectOption(next);
+    assert.ok((await changed).ok());
+    await recruiter.reload();
+    await recruiter.waitForSelector(".overview h1");
+    assert.equal(
+      await button(recruiter, "Team").count(),
+      next === "Admin" ? 1 : 0,
+    );
+  }
+  page.once("dialog", (dialog) => dialog.accept());
+  await button(
+    page.locator(".member").filter({ hasText: "Recruiter Example" }),
+    "Remove",
+  ).click();
+  await role.waitFor({ state: "detached" });
+  await recruiter.reload();
+  await recruiter.waitForSelector(".onboard");
+  assert.equal(
+    await recruiter.getByText("Local recruiting", { exact: true }).count(),
+    0,
+  );
   await button(recruiter, "Sign out").click();
   await recruiter.waitForSelector("#password");
   await page.click(".theme-switch");
@@ -220,6 +338,22 @@ try {
   await testTeam(page);
   await testRecoveryAndScale(page);
   await testLayout(page);
+  await page.route("**/api/auth/refresh/", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    await route.continue();
+  });
+  await page.reload();
+  await page.locator(".sidebar-placeholder").waitFor();
+  await page.waitForSelector(".overview-stats");
+  await button(page, "Sign out").click();
+  await page.waitForSelector("#password");
+  await page.reload();
+  await page.locator(".entry [role=status]").waitFor();
+  await page.fill("input[name=email]", "admin@example.test");
+  await page.fill("#password", "incorrect-password");
+  await page.click(".entry .primary");
+  await page.getByRole("alert").waitFor();
+  assert.equal(await page.inputValue("#password"), "incorrect-password");
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();

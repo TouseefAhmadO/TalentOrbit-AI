@@ -1,3 +1,4 @@
+import { WorkspaceLoading } from "./WorkspaceLoading";
 import { ThemeToggle } from "../shared/ThemeToggle";
 import { Building2, Plus } from "lucide-react";
 import { SessionLoader } from "../auth/SessionLoader";
@@ -27,7 +28,7 @@ export function Workspace({
   } = useWorkspace(user);
   const { signingOut, signOut } = useSignOut();
   if (signingOut) return <SessionLoader label="Signing out" />;
-  if (!ready) return <SessionLoader label="Loading workspaces" />;
+  if (!ready) return <WorkspaceLoading />;
   if (current)
     return children(
       current,
